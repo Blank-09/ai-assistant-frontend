@@ -1,13 +1,27 @@
 import { useState } from "react";
-import { Mic, MicOff, Loader2 } from "lucide-react";
+import { Mic, MicOff, Loader2, MessageSquare, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAudioStream } from "@/hooks/use-audio-stream";
 import { PipelineStatus } from "@/components/PipelineStatus";
-import { Transcript } from "@/components/Transcript";
+import { LiveCaption } from "@/components/LiveCaption";
+import { TranscriptHistorySidebar } from "@/components/TranscriptHistorySidebar";
+import { SettingsDialog } from "@/components/SettingsDialog";
+import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
 export function App() {
+  return (
+    <SidebarProvider defaultOpen={false}>
+      <AppContent />
+      <TranscriptHistorySidebar />
+    </SidebarProvider>
+  );
+}
+
+function AppContent() {
   const { state, startSession, stopSession } = useAudioStream("http://127.0.0.1:7860/webrtc/offer");
   const [errorDismissed, setErrorDismissed] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { toggleSidebar } = useSidebar();
 
   const handleToggle = () => {
     if (state === "idle" || state === "error") {
@@ -19,9 +33,21 @@ export function App() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6 bg-background text-foreground transition-colors duration-300">
+    <div className="relative flex flex-col items-center justify-center min-h-screen w-full bg-background text-foreground transition-colors duration-300">
       
-      <main className="w-full max-w-md flex flex-col items-center gap-6">
+      {/* Floating Buttons */}
+      <div className="absolute top-4 right-4 flex items-center gap-2">
+        <Button variant="ghost" size="icon" onClick={() => setSettingsOpen(true)}>
+          <Settings className="w-5 h-5" />
+          <span className="sr-only">Settings</span>
+        </Button>
+        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+          <MessageSquare className="w-5 h-5" />
+          <span className="sr-only">Toggle Transcript History</span>
+        </Button>
+      </div>
+
+      <main className="w-full max-w-md flex flex-col items-center gap-6 p-6">
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-2xl font-semibold tracking-tight">Voice Assistant</h1>
@@ -31,8 +57,8 @@ export function App() {
         {/* Visual Pipeline / Orb */}
         <PipelineStatus state={state} />
 
-        {/* Mock Transcript / Status text */}
-        <Transcript state={state} />
+        {/* Live Caption */}
+        <LiveCaption state={state} />
 
         {/* Controls */}
         <div className="mt-8 flex flex-col items-center gap-4">
@@ -66,6 +92,7 @@ export function App() {
         )}
       </main>
 
+      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
     </div>
   );
 }
