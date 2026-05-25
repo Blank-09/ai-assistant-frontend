@@ -1,11 +1,9 @@
-"use client"
-
 import * as React from "react"
 
 import { NavFavorites } from "@/components/nav-favorites"
 import { NavMain } from "@/components/nav-main"
 import { NavSecondary } from "@/components/nav-secondary"
-import { NavWorkspaces } from "@/components/nav-workspaces"
+import { ChatHistory } from "@/components/chat-history"
 import { TeamSwitcher } from "@/components/team-switcher"
 import {
   Sidebar,
@@ -13,270 +11,95 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@/components/ui/sidebar"
-import { TerminalIcon, AudioLinesIcon, SearchIcon, SparklesIcon, HomeIcon, InboxIcon, CalendarIcon, Settings2Icon, BlocksIcon, Trash2Icon, MessageCircleQuestionIcon } from "lucide-react"
+import { SparklesIcon, SearchIcon, BlocksIcon, Settings2Icon, MessageCircleQuestionIcon, ZapIcon, AudioLinesIcon, BotIcon } from "lucide-react"
 
 // This is sample data.
 const data = {
-  teams: [
+  models: [
     {
-      name: "Acme Inc",
-      logo: (
-        <TerminalIcon
-        />
-      ),
-      plan: "Enterprise",
+      name: "FastRTC Voice",
+      logo: <AudioLinesIcon />,
+      plan: "Local",
     },
     {
-      name: "Acme Corp.",
-      logo: (
-        <AudioLinesIcon
-        />
-      ),
-      plan: "Startup",
+      name: "Gemini Pro",
+      logo: <SparklesIcon />,
+      plan: "Cloud",
     },
     {
-      name: "Evil Corp.",
-      logo: (
-        <TerminalIcon
-        />
-      ),
-      plan: "Free",
+      name: "Llama 3 8B",
+      logo: <BotIcon />,
+      plan: "Local",
     },
   ],
   navMain: [
     {
-      title: "Search",
+      title: "New Chat",
       url: "#",
-      icon: (
-        <SearchIcon
-        />
-      ),
-    },
-    {
-      title: "Ask AI",
-      url: "#",
-      icon: (
-        <SparklesIcon
-        />
-      ),
-    },
-    {
-      title: "Home",
-      url: "#",
-      icon: (
-        <HomeIcon
-        />
-      ),
+      icon: <SparklesIcon />,
       isActive: true,
     },
     {
-      title: "Inbox",
+      title: "Search",
       url: "#",
-      icon: (
-        <InboxIcon
-        />
-      ),
-      badge: "10",
+      icon: <SearchIcon />,
+    },
+    {
+      title: "Explore Agents",
+      url: "#",
+      icon: <BlocksIcon />,
     },
   ],
   navSecondary: [
     {
-      title: "Calendar",
-      url: "#",
-      icon: (
-        <CalendarIcon
-        />
-      ),
-    },
-    {
       title: "Settings",
       url: "#",
-      icon: (
-        <Settings2Icon
-        />
-      ),
+      icon: <Settings2Icon />,
     },
     {
-      title: "Templates",
+      title: "Help & FAQ",
       url: "#",
-      icon: (
-        <BlocksIcon
-        />
-      ),
+      icon: <MessageCircleQuestionIcon />,
     },
     {
-      title: "Trash",
+      title: "Upgrade Plan",
       url: "#",
-      icon: (
-        <Trash2Icon
-        />
-      ),
-    },
-    {
-      title: "Help",
-      url: "#",
-      icon: (
-        <MessageCircleQuestionIcon
-        />
-      ),
+      icon: <ZapIcon />,
     },
   ],
   favorites: [
     {
-      name: "Project Management & Task Tracking",
+      name: "React Hooks Explanation",
       url: "#",
-      emoji: "📊",
+      emoji: "📌",
     },
     {
-      name: "Family Recipe Collection & Meal Planning",
+      name: "Python Scraping Script",
       url: "#",
-      emoji: "🍳",
-    },
-    {
-      name: "Fitness Tracker & Workout Routines",
-      url: "#",
-      emoji: "💪",
-    },
-    {
-      name: "Book Notes & Reading List",
-      url: "#",
-      emoji: "📚",
-    },
-    {
-      name: "Sustainable Gardening Tips & Plant Care",
-      url: "#",
-      emoji: "🌱",
-    },
-    {
-      name: "Language Learning Progress & Resources",
-      url: "#",
-      emoji: "🗣️",
-    },
-    {
-      name: "Home Renovation Ideas & Budget Tracker",
-      url: "#",
-      emoji: "🏠",
-    },
-    {
-      name: "Personal Finance & Investment Portfolio",
-      url: "#",
-      emoji: "💰",
-    },
-    {
-      name: "Movie & TV Show Watchlist with Reviews",
-      url: "#",
-      emoji: "🎬",
-    },
-    {
-      name: "Daily Habit Tracker & Goal Setting",
-      url: "#",
-      emoji: "✅",
+      emoji: "📌",
     },
   ],
-  workspaces: [
+  history: [
     {
-      name: "Personal Life Management",
-      emoji: "🏠",
-      pages: [
-        {
-          name: "Daily Journal & Reflection",
-          url: "#",
-          emoji: "📔",
-        },
-        {
-          name: "Health & Wellness Tracker",
-          url: "#",
-          emoji: "🍏",
-        },
-        {
-          name: "Personal Growth & Learning Goals",
-          url: "#",
-          emoji: "🌟",
-        },
+      group: "Today",
+      chats: [
+        { title: "Brainstorming startup ideas", url: "#" },
+        { title: "Translate document to French", url: "#" },
       ],
     },
     {
-      name: "Professional Development",
-      emoji: "💼",
-      pages: [
-        {
-          name: "Career Objectives & Milestones",
-          url: "#",
-          emoji: "🎯",
-        },
-        {
-          name: "Skill Acquisition & Training Log",
-          url: "#",
-          emoji: "🧠",
-        },
-        {
-          name: "Networking Contacts & Events",
-          url: "#",
-          emoji: "🤝",
-        },
+      group: "Yesterday",
+      chats: [
+        { title: "How to fix Next.js hydration error", url: "#" },
+        { title: "Dinner recipes for family", url: "#" },
       ],
     },
     {
-      name: "Creative Projects",
-      emoji: "🎨",
-      pages: [
-        {
-          name: "Writing Ideas & Story Outlines",
-          url: "#",
-          emoji: "✍️",
-        },
-        {
-          name: "Art & Design Portfolio",
-          url: "#",
-          emoji: "🖼️",
-        },
-        {
-          name: "Music Composition & Practice Log",
-          url: "#",
-          emoji: "🎵",
-        },
-      ],
-    },
-    {
-      name: "Home Management",
-      emoji: "🏡",
-      pages: [
-        {
-          name: "Household Budget & Expense Tracking",
-          url: "#",
-          emoji: "💰",
-        },
-        {
-          name: "Home Maintenance Schedule & Tasks",
-          url: "#",
-          emoji: "🔧",
-        },
-        {
-          name: "Family Calendar & Event Planning",
-          url: "#",
-          emoji: "📅",
-        },
-      ],
-    },
-    {
-      name: "Travel & Adventure",
-      emoji: "🧳",
-      pages: [
-        {
-          name: "Trip Planning & Itineraries",
-          url: "#",
-          emoji: "🗺️",
-        },
-        {
-          name: "Travel Bucket List & Inspiration",
-          url: "#",
-          emoji: "🌎",
-        },
-        {
-          name: "Travel Journal & Photo Gallery",
-          url: "#",
-          emoji: "📸",
-        },
+      group: "Previous 7 Days",
+      chats: [
+        { title: "Workout plan for beginners", url: "#" },
+        { title: "Explain quantum computing", url: "#" },
+        { title: "Write a poem about space", url: "#" },
       ],
     },
   ],
@@ -286,12 +109,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar className="border-r-0" {...props}>
       <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+        <TeamSwitcher teams={data.models} />
         <NavMain items={data.navMain} />
       </SidebarHeader>
       <SidebarContent>
         <NavFavorites favorites={data.favorites} />
-        <NavWorkspaces workspaces={data.workspaces} />
+        <ChatHistory history={data.history} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarRail />
